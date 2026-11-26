@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=129">
+  <link rel="stylesheet" href="style.css?v=132">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -81,6 +81,7 @@
 <main>
 
   <header class="hero">
+    <nav class="lang" aria-label="Language"><a aria-current="page">EN</a><a href="ko/" hreflang="ko" lang="ko">한국어</a></nav>
     <div class="portrait">
       <img src="assets/profile.jpg" alt="Seungmin Oh" width="172" height="215">
     </div>
@@ -88,28 +89,15 @@
       <h1>Seungmin Oh <span class="hangul" lang="ko">오승민</span></h1>
       <p class="role">Ph.D. Candidate, <a href="https://mmai-laboratory.github.io/" target="_blank" rel="noopener">Multi-Modal Artificial Intelligence Lab</a>, Ajou University<span class="advisor">Advised by Prof. Jongbin Ryu</span></p>
       <p class="say">I make large neural networks <span class="key">efficient enough to run</span> on edge devices under tight compute limits.</p>
+      <p class="topics" aria-label="Research areas"><a href="#publications" data-filter="Vision">Vision</a><span aria-hidden="true">/</span><a href="#publications" data-filter="LLM">LLM</a><span aria-hidden="true">/</span><a href="#publications" data-filter="VLM">VLM</a><span aria-hidden="true">/</span><a href="#publications" data-filter="VLA">VLA</a><span aria-hidden="true">/</span><a href="#publications" data-filter="EfficientAI">Efficient AI</a></p>
       <nav class="channels">
         <a href="mailto:seungmin.oh16@gmail.com">Email</a>
         <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
         <a href="https://scholar.google.com/citations?user=dwOJaW8AAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
         <a href="https://github.com/SoongE" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/soonge" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="ko/" hreflang="ko" lang="ko">한국어</a>
       </nav>
     </div>
-    <div class="board">
-      <a class="fact" href="#publications"><strong>8</strong><span>publications, 2023 to 2026</span></a>
-      <a class="fact" href="#awards"><strong>1st</strong><span>of 45 teams at the IEEE Low-Power Computer Vision Challenge, CVPR 2025 workshop</span></a>
-      <div class="areas">
-        <span>Research areas</span>
-        <ul>
-          <li><a href="#publications" data-filter="Vision">Vision</a></li>
-          <li><a href="#publications" data-filter="LLM">LLM</a></li>
-          <li><a href="#publications" data-filter="VLM">VLM</a></li>
-          <li><a href="#publications" data-filter="VLA">VLA</a></li>
-          <li><a href="#publications" data-filter="EfficientAI">EfficientAI</a></li>
-        </ul>
-      </div>
     </div>
   </header>
 
@@ -126,6 +114,7 @@
           <li><a href="#grants">Funding</a></li>
           <li><a href="#awards">Awards</a></li>
           <li><a href="#wip">In progress</a></li>
+          <li><a href="#talks">Talks</a></li>
           <li><a href="#misc">Beyond papers</a></li>
         </ul>
       </nav>
@@ -214,7 +203,7 @@
               <p class="byline">Donggeon Lee, Dooyeon Na, <span class="me">Seungmin Oh</span>, Jongbin Ryu</p>
               <div class="meta-row">
                 <ul class="tags"><li>LLM</li><li>EfficientAI</li><li>Curriculum Learning</li></ul>
-                <p class="links"><a class="paper" href="https://arxiv.org/abs/2609.19213" target="_blank" rel="noopener">Paper</a><a class="project">Project</a><a class="code" href="https://github.com/MMAI-Laboratory/layer_wise_curriculum" target="_blank" rel="noopener">Code</a></p>
+                <p class="links"><a class="paper" href="https://aclanthology.org/2026.emnlp-main.2259.pdf" target="_blank" rel="noopener">Paper</a><a class="project">Project</a><a class="code" href="https://github.com/MMAI-Laboratory/layer_wise_curriculum" target="_blank" rel="noopener">Code</a></p>
               </div>
             </div>
           </li>
@@ -225,7 +214,7 @@
               <p class="byline"><span class="me">Seungmin Oh</span>, Donggeon Lee, Jongbin Ryu</p>
               <div class="meta-row">
                 <ul class="tags"><li>LLM</li><li>EfficientAI</li><li>Re-parameterization</li></ul>
-                <p class="links"><a class="paper" href="https://arxiv.org/abs/2609.06974" target="_blank" rel="noopener">Paper</a><a class="project" href="https://mmai-laboratory.github.io/OverRep/" target="_blank" rel="noopener">Project</a><a class="code" href="https://github.com/MMAI-Laboratory/OverRep" target="_blank" rel="noopener">Code</a></p>
+                <p class="links"><a class="paper" href="https://aclanthology.org/2026.emnlp-main.278.pdf" target="_blank" rel="noopener">Paper</a><a class="project" href="https://mmai-laboratory.github.io/OverRep/" target="_blank" rel="noopener">Project</a><a class="code" href="https://github.com/MMAI-Laboratory/OverRep" target="_blank" rel="noopener">Code</a></p>
               </div>
             </div>
           </li>
@@ -236,7 +225,7 @@
               <p class="byline"><span class="me">Seungmin Oh</span>, Seunghun Kang, Jongbin Ryu</p>
               <div class="meta-row">
                 <ul class="tags"><li>VLM</li><li>Learning Methodology</li></ul>
-                <p class="links"><a class="paper" href="https://arxiv.org/abs/2609.06967" target="_blank" rel="noopener">Paper</a><a class="project" href="https://soonge.github.io/ReCalCon/" target="_blank" rel="noopener">Project</a><a class="code" href="https://github.com/SoongE/ReCalCon" target="_blank" rel="noopener">Code</a></p>
+                <p class="links"><a class="paper" href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00719.pdf" target="_blank" rel="noopener">Paper</a><a class="project" href="https://soonge.github.io/ReCalCon/" target="_blank" rel="noopener">Project</a><a class="code" href="https://github.com/SoongE/ReCalCon" target="_blank" rel="noopener">Code</a></p>
               </div>
             </div>
           </li>
@@ -427,6 +416,25 @@
           <div>
             <h3>Adaptive regularization</h3>
             <p class="sub">Letting regularization respond to the data instead of applying one fixed strength.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="talks" class="band reveal">
+      <h2>Invited talks</h2>
+      <ul class="entries talks stagger">
+        <li>
+          <div>
+            <h3>Korea Software Congress (KSC 2026), KIISE</h3>
+            <p class="sub">Invited talk on outstanding international conference papers, Dec 2026</p>
+            <p class="note">Train Overcomplete, Deploy Compact (EMNLP 2026)</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Google Developer Student Club, Ajou University</h3>
+            <p class="sub">Advice on starting research, Nov 2022</p>
           </div>
         </li>
       </ul>
@@ -625,7 +633,7 @@
   });
 
   bar.addEventListener('pubfilter', function (e) { apply(e.detail); });
-  document.querySelectorAll('.areas a[data-filter]').forEach(function (a) {
+  document.querySelectorAll('.topics a[data-filter]').forEach(function (a) {
     a.addEventListener('click', function () {
       bar.dispatchEvent(new CustomEvent('pubfilter', { detail: a.dataset.filter }));
     });

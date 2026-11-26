@@ -109,14 +109,34 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 strong { font-weight: 600; }
 em { font-style: italic; }
 
-/* ---------- hero: the board ---------- */
+/* ---------- hero ---------- */
 
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: clamp(220px, 26vw, 320px) minmax(0, 1fr);
   gap: 0 clamp(1.5rem, 4vw, 3.5rem);
   align-items: end;
 }
+
+/* language switch, top right of the header on every width */
+.lang {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 0.15rem;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+}
+.lang a {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.lang a[href]:hover { color: var(--accent); }
+.lang a[aria-current] { color: var(--ink); background: var(--bg-sunken); }
 
 .portrait {
   aspect-ratio: 3 / 4;
@@ -183,37 +203,21 @@ em { font-style: italic; }
 .channels a:first-child { padding-left: 0; }
 .channels a:not(:last-child) { border-right: 1px solid var(--rule-firm); }
 
-.board {
-  grid-column: 1 / -1;
-  margin-top: 1.6rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule-firm);
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  gap: 1rem clamp(1.75rem, 4vw, 3.5rem);
-  align-items: start;
+/* research areas: one quiet line under the statement; each word filters Publications */
+.topics {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.55rem;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
 }
-.fact {
-  display: grid;
-  gap: 0.15rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-.fact strong {
-  font-size: clamp(1.8rem, 2.6vw, 2.2rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.fact span { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.35; max-width: 42ch; }
-.fact:hover span { color: var(--ink); }
+.topics a { color: inherit; text-decoration: none; }
+.topics a:hover { color: var(--accent); }
+.topics span { color: var(--rule-firm); }
 
-.areas { display: grid; gap: 0.5rem; align-content: start; }
-.areas > span { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.35; }
-.areas ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.areas a,
 .filters button {
   display: inline-block;
   font: inherit;
@@ -229,7 +233,6 @@ em { font-style: italic; }
   white-space: nowrap;
   cursor: pointer;
 }
-.areas a:hover,
 .filters button:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- rail + content ---------- */
@@ -490,16 +493,13 @@ footer .ko { display: block; margin-top: 0.15rem; }
   html { scroll-behavior: smooth; }
 
   .hero .portrait,
-  .hero .intro > *,
-  .hero .board > * { animation: rise 0.9s var(--ease) backwards; }
+  .hero .intro > * { animation: rise 0.9s var(--ease) backwards; }
   .hero .portrait { animation-delay: 0.05s; }
   .hero .intro h1 { animation-delay: 0.12s; } /* specificity must beat .hero .intro > *, whose shorthand resets the delay */
   .hero .role { animation-delay: 0.2s; }
   .hero .say { animation-delay: 0.28s; }
-  .hero .channels { animation-delay: 0.36s; }
-  .hero .fact:nth-child(1) { animation-delay: 0.48s; }
-  .hero .fact:nth-child(2) { animation-delay: 0.55s; }
-  .hero .areas { animation-delay: 0.62s; }
+  .hero .topics { animation-delay: 0.34s; }
+  .hero .channels { animation-delay: 0.4s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
@@ -530,9 +530,9 @@ footer .ko { display: block; margin-top: 0.15rem; }
   .reveal-ready .shown .stagger > * { opacity: 1; transform: none; }
 
   .jump a { transition: color 0.2s ease, border-color 0.3s var(--ease), background 0.28s var(--ease); }
-  .jump a:active, .channels a:active, .areas a:active,
+  .jump a:active, .channels a:active,
   .filters button:active { transform: translateY(1px); }
-  .fact span, .areas a, .filters button {
+  .topics a, .filters button {
     transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
 }
@@ -599,8 +599,6 @@ footer .ko { display: block; margin-top: 0.15rem; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
   .portrait { max-width: 200px; }
   .say { max-width: none; }
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
-  .areas { grid-column: 1 / -1; }
   .feed li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .feed .when { padding-top: 0; }
   .year-group { padding-block: 1.3rem; }

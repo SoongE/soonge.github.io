@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=132">
+  <link rel="stylesheet" href="style.css?v=143">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -89,12 +89,12 @@
       <h1>Seungmin Oh <span class="hangul" lang="ko">오승민</span></h1>
       <p class="role">Ph.D. Candidate, <a href="https://mmai-laboratory.github.io/" target="_blank" rel="noopener">Multi-Modal Artificial Intelligence Lab</a>, Ajou University<span class="advisor">Advised by Prof. Jongbin Ryu</span></p>
       <p class="say">I make large neural networks <span class="key">efficient enough to run</span> on edge devices under tight compute limits.</p>
-      <p class="topics" aria-label="Research areas"><a href="#publications" data-filter="Vision">Vision</a><span aria-hidden="true">/</span><a href="#publications" data-filter="LLM">LLM</a><span aria-hidden="true">/</span><a href="#publications" data-filter="VLM">VLM</a><span aria-hidden="true">/</span><a href="#publications" data-filter="VLA">VLA</a><span aria-hidden="true">/</span><a href="#publications" data-filter="EfficientAI">Efficient AI</a></p>
+      <p class="topics" aria-label="Research areas"><a href="#publications" data-filter="Vision">Vision</a><span aria-hidden="true">·</span><a href="#publications" data-filter="LLM">LLM</a><span aria-hidden="true">·</span><a href="#publications" data-filter="VLM">VLM</a><span aria-hidden="true">·</span><a href="#wip">VLA</a><span aria-hidden="true">·</span><a href="#publications" data-filter="EfficientAI">Efficient AI</a></p>
       <nav class="channels">
-        <a href="mailto:seungmin.oh16@gmail.com">Email</a>
         <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
         <a href="https://scholar.google.com/citations?user=dwOJaW8AAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
         <a href="https://github.com/SoongE" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:seungmin.oh16@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/soonge" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
@@ -123,15 +123,15 @@
     <section id="news" class="band reveal">
       <h2>News</h2>
       <ul class="feed stagger">
-        <li><span class="when">Sep 2026</span><p>Paper accepted to <strong>NeurIPS 2026</strong>.</p></li>
-        <li><span class="when">Aug 2026</span><p>Two papers accepted to <strong>EMNLP 2026</strong>.</p></li>
-        <li><span class="when">Aug 2026</span><p>Paper accepted to <strong>BMVC 2026</strong>.</p></li>
-        <li><span class="when">Sep 2025</span><p>Selected for the <strong>Doctoral Research Grant</strong> from NRF Korea.</p></li>
-        <li><span class="when">Apr 2025</span><p>First place at the <strong>IEEE Low-Power Computer Vision Challenge</strong>, CVPR 2025.</p></li>
-        <li><span class="when">Sep 2024</span><p>Paper accepted to <strong>ACCV 2024</strong>.</p></li>
+        <li><span class="when">Sep 2026</span><p>Test-time adaptation paper accepted to <strong>NeurIPS 2026</strong>.</p></li>
+        <li><span class="when">Aug 2026</span><p>Two LLM compression papers accepted to <strong>EMNLP 2026</strong>.</p></li>
+        <li><span class="when">Aug 2026</span><p>Vision-language fine-tuning paper accepted to <strong>BMVC 2026</strong>.</p></li>
+        <li><span class="when">Sep 2025</span><p><strong>Doctoral Research Grant</strong> from NRF Korea for large-model re-parameterization.</p></li>
+        <li><span class="when">Apr 2025</span><p>First place at the <strong>IEEE Low-Power Computer Vision Challenge</strong> with an on-device VLM.</p></li>
+        <li><span class="when">Sep 2024</span><p>Re-parameterization paper accepted to <strong>ACCV 2024</strong>.</p></li>
         <li><span class="when">Sep 2024</span><p>Filed a <strong>PCT patent</strong> on CT-based small bowel obstruction triage.</p></li>
-        <li><span class="when">Apr 2024</span><p>Paper published in <strong><em>Scientific Reports</em></strong>.</p></li>
-        <li><span class="when">Dec 2023</span><p>Paper published in the <strong><em>International Journal of Surgery</em></strong>.</p></li>
+        <li><span class="when">Apr 2024</span><p>CNN vs. ViT analysis on medical images published in <strong><em>Scientific Reports</em></strong>.</p></li>
+        <li><span class="when">Dec 2023</span><p>CT-based bowel obstruction risk model published in <strong><em>Int. J. Surgery</em></strong>.</p></li>
       </ul>
     </section>
 
@@ -140,28 +140,18 @@
       <div class="thread stagger">
         <article>
           <h3>Efficient VLA</h3>
-          <p>
-            I want VLA policies to hold up inside real robot control loops, which means three
-            things at once: training that transfers across embodiments, inference cheap enough
-            to run every control step, and failures caught early enough for the policy to recover.
-          </p>
+          <p class="lead">I study how VLA policies can react in time and recover from mistakes on real robots.</p>
+          <p class="detail">That takes three things at once: training that transfers across embodiments, inference cheap enough to run every control step, and failures caught early enough for the policy to recover. This work is still in progress; see <a href="#wip">In progress</a>.</p>
         </article>
         <article>
           <h3>Efficient LLM compression</h3>
-          <p>
-            Structured pruning leaves a model that has to relearn what was removed. I work on
-            giving that recovery enough capacity, and on scheduling compression so the error
-            that accumulates in deeper layers is paid down first (EMNLP 2026).
-          </p>
+          <p class="lead">I develop ways to help language models recover accuracy after pruning.</p>
+          <p class="detail"><em>Train Overcomplete, Deploy Compact</em> gives the recovery module more capacity by training it overcomplete and merging it back before deployment, so the extra capacity costs nothing at inference. <em>Layer-wise Curriculum Learning</em> instead schedules compression so the error that piles up in deeper layers is paid down first. Both appear at EMNLP 2026.</p>
         </article>
         <article>
           <h3>Efficient vision and test-time adaptation</h3>
-          <p>
-            Making vision models cheap without giving up accuracy: re-parameterization at branch
-            level (ACCV 2024), transfer that keeps a vision-language model general (BMVC 2026),
-            and test-time adaptation that verifies candidate labels instead of adjusting predictions (NeurIPS 2026). The same drive won Track 1 of
-            the 2025 IEEE Low-Power Computer Vision Challenge.
-          </p>
+          <p class="lead">I study how to run vision and vision-language models efficiently and adapt them to new data at test time.</p>
+          <p class="detail">This includes branch-level re-parameterization (ACCV 2024), fine-tuning that keeps a vision-language model general (BMVC 2026), and test-time adaptation that verifies candidate labels instead of adjusting predictions (NeurIPS 2026). The same drive won Track 1 of the 2025 IEEE Low-Power Computer Vision Challenge.</p>
         </article>
       </div>
     </section>
@@ -467,23 +457,25 @@
 
 <script>
 (function () {
-  // Research blurbs: one line each, with More to read the rest.
-  document.querySelectorAll('.thread article > p').forEach(function (p) {
-    var fold = document.createElement('div');
-    fold.className = 'fold';
-    p.before(fold);
-    fold.appendChild(p);
-    if (p.scrollHeight <= p.clientHeight + 1) return;
+  // Research blurbs: the lead sentence stays visible; More opens the detail under it.
+  document.querySelectorAll('.thread article').forEach(function (art, i) {
+    var lead = art.querySelector('.lead');
+    var detail = art.querySelector('.detail');
+    if (!lead || !detail) return;
+    detail.id = 'research-detail-' + i;
+    detail.hidden = true;
     var more = document.createElement('button');
     more.type = 'button';
+    more.className = 'more';
     more.textContent = 'More';
     more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', detail.id);
     more.addEventListener('click', function () {
-      var open = fold.classList.toggle('open');
-      more.textContent = open ? 'Less' : 'More';
-      more.setAttribute('aria-expanded', String(open));
+      detail.hidden = !detail.hidden;
+      more.textContent = detail.hidden ? 'More' : 'Less';
+      more.setAttribute('aria-expanded', String(!detail.hidden));
     });
-    fold.appendChild(more);
+    lead.appendChild(more);
   });
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
